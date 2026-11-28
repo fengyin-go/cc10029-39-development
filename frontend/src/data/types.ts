@@ -18,6 +18,8 @@ export type ModuleMeta = {
   actions: string[]
   actionTargets: Record<string, string>
   metrics: string[]
+  actionInputs?: Record<string, string[]>
+  createFields?: string[]
 }
 
 export type PageResult = {

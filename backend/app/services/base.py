@@ -59,6 +59,12 @@ class BaseModuleService:
         rows.append(entry)
         return entry, []
 
+    def execute(
+        self, entry_id: int, action: str, values: dict[str, Any] | None = None
+    ) -> tuple[dict[str, Any] | None, str]:
+        """动作入口：需要额外参数的模块覆盖本方法，默认直接走 run_action。"""
+        return self.run_action(entry_id, action)
+
     def run_action(self, entry_id: int, action: str) -> tuple[dict[str, Any] | None, str]:
         entry = store.find(self.MODULE, entry_id)
         if entry is None:

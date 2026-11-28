@@ -14,6 +14,12 @@ export async function listEntries(
   return await response.json()
 }
 
+export async function loadEntry(key: string, id: number): Promise<EntryRow> {
+  const response = await request(`/api/${key}/${id}`)
+  if (!response.ok) throw new Error('业务记录读取失败')
+  return await response.json()
+}
+
 export async function createEntry(
   key: string,
   values: Record<string, string>,
@@ -29,10 +35,11 @@ export async function runAction(
   key: string,
   id: number,
   action: string,
+  values: Record<string, string> = {},
 ): Promise<ActionResult> {
   const response = await request(`/api/${key}/${id}/actions`, {
     method: 'POST',
-    body: JSON.stringify({ action }),
+    body: JSON.stringify({ action, values }),
   })
   return await response.json()
 }

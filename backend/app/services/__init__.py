@@ -22,6 +22,9 @@ from app.services.class_schedule import ClassScheduleService
 from app.services.resource_apply import ResourceApplyService
 from app.services.quality_report import QualityReportService
 from app.services.textbook_select import TextbookSelectService
+from app.services.course_purchase import CoursePurchaseService
+from app.services.purchase_receipt import PurchaseReceiptService
+from app.services.follow_up_todo import FollowUpTodoService
 
 SERVICES: dict[str, BaseModuleService] = {
     "observation": ObservationService(),
@@ -44,6 +47,9 @@ SERVICES: dict[str, BaseModuleService] = {
     "resource_apply": ResourceApplyService(),
     "quality_report": QualityReportService(),
     "textbook_select": TextbookSelectService(),
+    "course_purchase": CoursePurchaseService(),
+    "purchase_receipt": PurchaseReceiptService(),
+    "follow_up_todo": FollowUpTodoService(),
 }
 
 

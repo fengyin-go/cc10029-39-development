@@ -29,3 +29,5 @@ class EntryPayload(BaseModel):
 class ActionPayload(BaseModel):
     action: str
     remark: str | None = None
+    # 部分动作需要额外参数（调组、指定接续人等），由领域服务自行解释。
+    values: dict[str, Any] = Field(default_factory=dict)
